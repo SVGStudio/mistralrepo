@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nébula est un studio digital qui imagine et développe des expériences web sur mesure.">
+  <meta name="theme-color" content="#0b0b12">
+  <title>Nébula — Studio digital</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0b12;
+      --surface: #13131e;
+      --surface-light: #1b1b2a;
+      --text: #f7f7fb;
+      --muted: #a7a7b8;
+      --accent: #a78bfa;
+      --accent-light: #67e8f9;
+      --border: rgba(255, 255, 255, 0.1);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(103, 232, 249, 0.09), transparent 28rem),
+        radial-gradient(circle at 10% 35%, rgba(167, 139, 250, 0.12), transparent 32rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent-light);
+      outline-offset: 5px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      z-index: 100;
+      padding: 0.7rem 1rem;
+      transform: translateY(-200%);
+      background: var(--text);
+      color: var(--bg);
+      border-radius: 8px;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 3rem));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 10;
+      padding-block: 1.5rem;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .logo-mark {
+      display: grid;
+      width: 2rem;
+      height: 2rem;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      border-radius: 10px;
+      color: #111119;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      transition: color 180ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 3rem;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.75rem 1.25rem;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .button-primary:hover {
+      background: var(--accent-light);
+    }
+
+    .button-secondary {
+      border-color: var(--border);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .button-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .nav-cta {
+      min-height: 2.6rem;
+      padding: 0.55rem 1.1rem;
+      font-size: 0.88rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 4rem;
+      min-height: calc(100vh - 7rem);
+      padding-block: 4rem 7rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 1.5rem;
+      color: var(--accent-light);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 0.5rem;
+      height: 0.5rem;
+      background: var(--accent-light);
+      border-radius: 50%;
+      box-shadow: 0 0 18px var(--accent-light);
+      content: "";
+    }
+
+    h1 {
+      max-width: 12ch;
+      font-size: clamp(3rem, 7vw, 5.8rem);
+      line-height: 0.98;
+      letter-spacing: -0.065em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(100deg, var(--accent) 10%, var(--accent-light) 90%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy > p {
+      max-width: 34rem;
+      margin-top: 1.75rem;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 2.25rem;
+    }
+
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 2.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .avatar-stack {
+      display: flex;
+    }
+
+    .avatar {
+      display: grid;
+      width: 2rem;
+      height: 2rem;
+      place-items: center;
+      margin-left: -0.45rem;
+      border: 2px solid var(--bg);
+      border-radius: 50%;
+      background: var(--surface-light);
+      color: var(--text);
+      font-size: 0.65rem;
+      font-weight: 800;
+    }
+
+    .avatar:first-child {
+      margin-left: 0;
+      background: #312e81;
+    }
+
+    .avatar:nth-child(2) {
+      background: #164e63;
+    }
+
+    .avatar:nth-child(3) {
+      background: #4c1d95;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 32rem;
+    }
+
+    .orbit {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: 30rem;
+      height: 30rem;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(167, 139, 250, 0.18);
+      border-radius: 50%;
+    }
+
+    .orbit::before,
+    .orbit::after {
+      position: absolute;
+      border: 1px solid rgba(103, 232, 249, 0.12);
+      border-radius: inherit;
+      content: "";
+    }
+
+    .orbit::before {
+      inset: 3rem;
+    }
+
+    .orbit::after {
+      inset: 6rem;
+    }
+
+    .dashboard {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(25rem, 90%);
+      padding: 1rem;
+      transform: translate(-50%, -50%) rotate(3deg);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
+      background: rgba(19, 19, 30, 0.88);
+      box-shadow: 0 2rem 6rem rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(18px);
+    }
+
+    .dashboard-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.25rem 0.25rem 1rem;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .window-dots span {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: #3f3f52;
+    }
+
+    .window-dots span:first-child {
+      background: var(--accent);
+    }
+
+    .dashboard-label {
+      color: var(--muted);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .dashboard-body {
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(167, 139, 250, 0.12), rgba(103, 232, 249, 0.04));
+    }
+
+    .dashboard-body small {
+      color: var(--muted);
+    }
+
+    .dashboard-number {
+      display: block;
+      margin-top: 0.25rem;
+      font-size: 2.5rem;
+      line-height: 1.2;
+      letter-spacing: -0.05em;
+    }
+
+    .chart {
+      display: flex;
+      height: 7rem;
+      align-items: end;
+      gap: 0.55rem;
+      margin-top: 1.5rem;
+    }
+
+    .chart span {
+      flex: 1;
+      border-radius: 5px 5px 2px 2px;
+      background: linear-gradient(to top, var(--accent), var(--accent-light));
+      opacity: 0.85;
+    }
+
+    .chart span:nth-child(1) { height: 35%; }
+    .chart span:nth-child(2) { height: 55%; }
+    .chart span:nth-child(3) { height: 45%; }
+    .chart span:nth-child(4) { height: 75%; }
+    .chart span:nth-child(5) { height: 62%; }
+    .chart span:nth-child(6) { height: 92%; }
+
+    .floating-card {
+      position: absolute;
+      right: -1rem;
+      bottom: 4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 1rem;
+      transform: rotate(-4deg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(27, 27, 42, 0.95);
+      box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.35);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .floating-icon {
+      display: grid;
+      width: 2.2rem;
+      height: 2.2rem;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(103, 232, 249, 0.12);
+      color: var(--accent-light);
+    }
+
+    .services {
+      padding-block: 5rem 7rem;
+      scroll-margin-top: 2rem;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-heading h2 {
+      max-width: 15ch;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.1;
+      letter-spacing: -0.05em;
+    }
+
+    .section-heading p {
+      max-width: 28rem;
+      color: var(--muted);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .service-card {
+      position: relative;
+      min-height: 17rem;
+      padding: 1.75rem;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(19, 19, 30, 0.72);
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(167, 139, 250, 0.45);
+    }
+
+    .service-number {
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+    }
+
+    .service-icon {
+      display: grid;
+      width: 3rem;
+      height: 3rem;
+      margin-block: 2.5rem 1.5rem;
+      place-items: center;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.2), rgba(103, 232, 249, 0.1));
+      color: var(--accent-light);
+    }
+
+    .service-card h3 {
+      margin-bottom: 0.6rem;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .cta {
+      padding-block: 2rem 6rem;
+    }
+
+    .cta-inner {
+      position: relative;
+      padding: clamp(2rem, 6vw, 4.5rem);
+      overflow: hidden;
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      border-radius: 32px;
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.18), rgba(103, 232, 249, 0.08)), var(--surface);
+      text-align: center;
+    }
+
+    .cta-inner::after {
+      position: absolute;
+      top: -8rem;
+      left: 50%;
+      width: 24rem;
+      height: 24rem;
+      transform: translateX(-50%);
+      background: rgba(167, 139, 250, 0.16);
+      border-radius: 50%;
+      filter: blur(80px);
+      content: "";
+      pointer-events: none;
+    }
+
+    .cta-inner > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta h2 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: -0.055em;
+    }
+
+    .cta p {
+      max-width: 32rem;
+      margin: 1.25rem auto 2rem;
+      color: var(--muted);
+    }
+
+    .site-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        min-height: auto;
+        padding-block: 4rem 5rem;
+      }
+
+      h1 {
+        max-width: 14ch;
+      }
+
+      .hero-visual {
+        min-height: 29rem;
+      }
+
+      .section-heading {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card {
+        min-height: auto;
+      }
+
+      .service-icon {
+        margin-block: 1.5rem;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(100% - 2rem, 1120px);
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 3rem;
+      }
+
+      .hero-visual {
+        min-height: 25rem;
+      }
+
+      .orbit {
+        width: 23rem;
+        height: 23rem;
+      }
+
+      .floating-card {
+        right: 0;
+        bottom: 1.5rem;
+      }
+
+      .site-footer {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navigation principale">
+      <a class="logo" href="#" aria-label="Nébula, accueil">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="currentColor"/>
+          </svg>
+        </span>
+        nébula
+      </a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#approche">Approche</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="button button-primary nav-cta" href="#contact">Démarrer un projet</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="eyebrow">Studio digital indépendant</span>
+        <h1 id="hero-title">Des idées qui prennent <span class="gradient-text">forme.</span></h1>
+        <p>Nous imaginons des expériences web utiles, élégantes et mémorables pour les marques qui veulent aller plus loin.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#services">
+            Découvrir nos services
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="button button-secondary" href="#contact">Parlons de votre projet</a>
+        </div>
+        <div class="hero-note">
+          <div class="avatar-stack" aria-hidden="true">
+            <span class="avatar">AL</span>
+            <span class="avatar">JM</span>
+            <span class="avatar">SK</span>
+          </div>
+          <span>Une petite équipe, de grandes ambitions.</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Aperçu d’un tableau de bord créatif">
+        <div class="orbit" aria-hidden="true"></div>
+        <div class="dashboard">
+          <div class="dashboard-top">
+            <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="dashboard-label">Créativité en mouvement</span>
+          </div>
+          <div class="dashboard-body">
+            <small>Idées générées ce mois</small>
+            <strong class="dashboard-number">128</strong>
+            <div class="chart" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+        <div class="floating-card">
+          <span class="floating-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 6L9 17L4 12"/>
+            </svg>
+          </span>
+          100% sur mesure
+        </div>
+      </div>
+    </section>
+
+    <section class="services container" id="services" aria-labelledby="services-title">
+      <div class="section-heading" id="approche">
+        <h2 id="services-title">Tout ce qu’il faut pour briller en ligne.</h2>
+        <p>De la première intuition à la mise en ligne, nous réunissons stratégie, design et technologie.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card">
+          <span class="service-number">01</span>
+          <span class="service-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 3V21M3 12H21"/>
+            </svg>
+          </span>
+          <h3>Stratégie</h3>
+          <p>Nous clarifions vos objectifs et définissons une direction digitale qui vous ressemble.</p>
+        </article>
+        <article class="service-card">
+          <span class="service-number">02</span>
+          <span class="service-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 3L14.5 9.5L21 12L14.5 14.5L12 21L9.5 14.5L3 12L9.5 9.5L12 3Z"/>
+            </svg>
+          </span>
+          <h3>Design</h3>
+          <p>Nous créons des interfaces expressives, intuitives et pensées pour chaque écran.</p>
+        </article>
+        <article class="service-card">
+          <span class="service-number">03</span>
+          <span class="service-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M8 9L3 12L8 15M16 9L21 12L16 15M14 4L10 20"/>
+            </svg>
+          </span>
+          <h3>Développement</h3>
+          <p>Nous transformons chaque maquette en une expérience rapide, accessible et durable.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta container" id="contact" aria-labelledby="cta-title">
+      <div class="cta-inner">
+        <h2 id="cta-title">Une idée en tête ?<br><span class="gradient-text">Faisons-la vivre.</span></h2>
+        <p> Racontez-nous votre projet. Nous vous répondrons avec des questions, des idées et beaucoup d’enthousiasme.</p>
+        <a class="button button-primary" href="mailto:bonjour@nebula.example">
+          Écrivez-nous
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <span>© Nébula. Fait avec intention.</span>
+    <a href="#main">Retour en haut ↑</a>
+  </footer>
+</body>
+</html>
