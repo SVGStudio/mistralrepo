@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://svgstudio.github.io/mistralrepo/sitemap.xml
